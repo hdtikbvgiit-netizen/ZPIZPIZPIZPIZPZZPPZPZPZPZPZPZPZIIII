@@ -358,11 +358,11 @@ class Px:
     def ff(self, c, i):
         try:
             if len(i) == 8:
-                p = '060000007408d4d7faba1d100620022a6808cec2f1051a185b4646303030305d5b635d5b625d4534303420424f54000032024d454064b00101b801e807d801d4d8d0ad03e001b2dd8dae03ea011eefbca8efbca5efbcb2efbcafefbcb3efbca8efbca9efbcadefbca1efa3bf8002fd98a8dd03900201d00201'
+                p = '060000007508d4d7faba1d100620022a6908cec2f1051a195b3030666666665d5b635d5b625d626f54207e2041706b000032024d454064b00101b801e807d801d4d8d0ad03e001b2dd8dae03ea011eefbca8efbca5efbcb2efbcafefbcb3efbca8efbca9efbcadefbca1efa3bf8002fd98a8dd03900201d00201'
                 p = re.sub(r'cec2f105', i, p)
                 c.send(bytes.fromhex(p))
             elif len(i) == 10:
-                p = '060000006b08d4d7faba1d100620022a5f08fb9db9ae061a185b4646303030305d5b635d5b625d4534303420424f54000032024d454064b00113b801e71cd801d4d8d0ad03e001b2dd8dae03ea010a5a45522d49534b494e47f00101f801911a8002fd98a8dd03900201d0020ad80221'
+                p = '060000006b08d4d7faba1d100620022a5f08fb9db9ae061a185b4646303030305d5b635d5b625d20424f547e61706b000032024d454064b00113b801e71cd801d4d8d0ad03e001b2dd8dae03ea010a5a45522d49534b494e47f00101f801911a8002fd98a8dd03900201d0020ad80221'
                 p = re.sub(r'fb9db9ae06', i, p)
                 c.send(bytes.fromhex(p))
         except Exception as e:
@@ -390,7 +390,7 @@ class Px:
             self.s5.send(bytes.fromhex(ep))            
 
     def goi(self, id):
-        ep = f"050000029508{id}100520012a880508{id}12024d451801200332f10308{id}120c5a49582d4f464646464646461a024d4520c5c6b8d00628643087cbd13038324218d1afe96092b4a661d1b8e361d6d3d164d7d3d16488e18866480150ca02589f8d066082d8d0ad03708080027a0fede5cab0038ca6f3b20389afedb30392010701090a121920279801c302a001ba01e80101aa020a080110e43218807d2003aa020a080f10e43218807d2003aa0209082510f02e18002003b00203c2022712031a01001a0f0848120b0104050607f1a802f4a8021a0508501201631a060851120265662200d00203d802a5a38daf03ea0204100118018a0302080192030098039bb99fc50ba203096573702d524542454ce20304374f5219ea0300f20300fa030908d1afe96010351807fa03090892b4a66110351807fa030908d1b8e36110351807fa030908d6d3d16410351807fa030908d7d3d16410351807fa03090888e18866103518078004649004029a040a08c5c6b8d00620014001a00465aa040408011001aa040408011003aa0407080f1d0000803fba0400ca0406080110808002da042808{id}10081a140f0401070d12131103061415080a0e05100b0c0220c05728c05730c09a0cf0040afa0405080310f602fa04050804108103fa04050805109f01fa0405081d10c801fa040408161059fa0405080e109001fa0402081580050a9005e9073a01014001500260016801721e313737393331313432393837343632343235325f7538303535723965376e880180e0b3e394e6aac61ca20100b001c902ea010449444332fa011e313737393331313432393837343632363532315f7877776a7478693669388a021e313737393331313432393837343632383235345f30386e68663076707961"
+        ep = f"050000025908{id}100520012acc0408{id}12024d451801200332b60308{id}121f5b4646303046465d5b425d5b435d626f54205b4646454142395d7e2041706b1a024d4520c5c6b8d00628643087cbd13038324205d2afe96000480150ca02589f8d066082d8d0ad03708080027a06eae5cab003009201009801c302a001ba01e80101aa020a080110e43218807d2003aa020a080f10e43218807d2003aa0209082510f02e18002003b00203c2021d12021a001a060848120202001a0508501201631a060851120265662200d00203d802a5a38daf03ea0204100118018a0302080192030098039bb99fc50ba20303657370e20300ea0300f20300fa030908d1afe96010351807fa03090892b4a66110351807fa030908d1b8e36110351807fa030908d6d3d16410351807fa030908d7d3d16410351807fa03090888e18866103518078004649004029a040a08c5c6b8d00620014001a00465aa040408011001aa040408011003aa0404080f1a00ba0400ca0406080110808002da041408{id}10081a0020c05728c05730c09a0cf0040afa0405080310f602fa04050804108103fa04050805109f01fa0405081d10c801fa040408161059fa0405080e109001fa0402081580050a9005e9073a004001500260016801721e313737393331313432393837343632343235325f7538303535723965376e880180e0b3e394e6aac61ca20100b001c902ea010449444332fa011e313737393331313432393837343632363532315f7877776a7478693669388a021e313737393331313432393837343632383235345f30386e68663076707961"
         if self.s5:
             self.s5.send(bytes.fromhex(ep))                        
             
@@ -453,7 +453,7 @@ class Px:
             self.s5.send(bytes.fromhex(ep))
             
     def pc(self, id):
-        ep = f"05000003ff08{id}100520062af20708d3858dd22312024d451801200332cc0408d3858dd22312135b6564303930395d50454741e2808f535553201a024d4520a6e38baa0628443087cbd13038324218e0f38766e796a3618994e660f39ae061e5b7d064bfb8ce64480150ce01588e0c60f5d7d0ad0368c2dc8dae037a05d7d0cab00382012b08b3daf1eb041211d8b2d98ad988d98ad986d983d983e29cbf180620b687d4f0042a0808c49d85f30410038801ed89c5b00392010b0107090a0b1216191a20239801cd01a00111a80185fff5b103c00101c80101d001bace89af03e80101880203920207c20500a606e532aa020a080110c03e18f0602002aa0205080210b232aa0205080310e432aa020a080f10918a0118a09c01aa0205081710e750aa0205081810b768aa0205081a10da74aa0206081b10918a01aa0206081c10958c01aa02050820108b79aa0205082110eb7aaa0205082210a275aa0206082310dc8701aa0205082b10f476aa0205083110f476aa0206083910918a01aa0206083d10918a01aa0206084110918a01aa0205084910e432aa0205084d10e432aa0206083410918a01aa0205082810e432aa0205082910e432c2022112041a0201041a090848120501040506071a0508501201631a0508511201652200ea02520a4c68747470733a2f2f67726170682e66616365626f6f6b2e636f6d2f76392e302f3237373631373532363237343633352f706963747572653f77696474683d313630266865696768743d31363010011801f202090887cab5ee0110870a8a030808021003180528019203009803f3e78ea30ba20315e298afd986d8a7d8acd988d986d98ae298afe29c9432d00208{id}120b5b6666303030305d5a49581a024d452096ed8baa0628043089cbd13038324214fa96e660b599a361c19de061aab9ce64abb9ce64480150c90158e80792010601090a1219209801c901c00101c80101e80101880204920206ee07ce010000aa0208080110ff34188064aa020b080f10fd3218b086012001aa0205080210e432aa0205081810fd32aa0205081a10fd32aa0205081c10fd32aa0205082010fd32aa0205082210fd32aa0205082110fd32aa0205081710e432aa0205082310fd32aa0205082b10fd32aa0205083110fd32aa0205083910fd32aa0205083d10fd32aa0205084110fd32aa0205084910d836aa0205084d10e432aa0205081b10fd32aa0205083410fd32aa0205082810e432aa0205082910e432c2022112041a0201041a090848120501040506071a0508501201631a0508511201652200ea0204100118018a03009203003a0101400150016801721e313639383838363035353130343733333939355f6a67386c37333431646688018090aefec3978fef17a20100b001e001ea010449444331"
+        ep = f"05000003b608{id}100520062aa90708d3858dd22312024d451801200332a50408d3858dd22312125b6666303030305d626f54207e2041706b201a024d4520a6e38baa0628443087cbd1303832420de0f38766e796a3618a94e66000480150ce01588e0c60f5d7d0ad0368c2dc8dae037a0082012b08b3daf1eb0412115b6666303030305d626f54207e2041706b180620b687d4f0042a0808c49d85f30410038801ed89c5b003920104020020239801cd01a00111a80185fff5b103c00101c80101d001bace89af03e80101880203920203c20500aa020a080110c03e18f0602002aa0205080210b232aa0205080310e432aa020a080f10918a0118a09c01aa0205081710e750aa0205081810b768aa0205081a10da74aa0206081b10918a01aa0206081c10958c01aa02050820108b79aa0205082110eb7aaa0205082210a275aa0206082310dc8701aa0205082b10f476aa0205083110f476aa0206083910918a01aa0206083d10918a01aa0206084110918a01aa0205084910e432aa0205084d10e432aa0206083410918a01aa0205082810e432aa0205082910e432c2021a12021a001a04084812001a0508501201631a0508511201652200ea02520a4c68747470733a2f2f67726170682e66616365626f6f6b2e636f6d2f76392e302f3237373631373532363237343633352f706963747572653f77696474683d313630266865696768743d31363010011801f202090887cab5ee0110870a8a030808021003180528019203009803f3e78ea30ba203115b6666303030305d626f54207e2041706b32af0208{id}12115b6666303030305d626f54207e2041706b1a024d452096ed8baa0628043089cbd13038324200480150c90158e8079201009801c901c00101c80101e80101880204920200aa0208080110ff34188064aa020b080f10fd3218b086012001aa0205080210e432aa0205081810fd32aa0205081a10fd32aa0205081c10fd32aa0205082010fd32aa0205082210fd32aa0205082110fd32aa0205081710e432aa0205082310fd32aa0205082b10fd32aa0205083110fd32aa0205083910fd32aa0205083d10fd32aa0205084110fd32aa0205084910d836aa0205084d10e432aa0205081b10fd32aa0205083410fd32aa0205082810e432aa0205082910e432c2021a12021a001a04084812001a0508501201631a0508511201652200ea0204100118018a03009203003a00400150016801721e313639383838363035353130343733333939355f6a67386c37333431646688018090aefec3978fef17a20100b001e001ea010449444331"
         if self.s5:
             self.s5.send(bytes.fromhex(ep))       
 
@@ -656,6 +656,13 @@ class Px:
         ep = f"05000002e008{id}1005203f2ad30508{id}12024d4518012003328d0408{id}1210d8a7d984d8b3d8a7d8add8b1324c324d1a024d4520e4a3becc0628023087cbd1303832421880c3856680a89763c09ae061c0b5ce648096a361c091e660480150ad0258e80792010a0107090a0b12191a20279801ad02c00101e80101880208920208c205b622ba10da16aa0208080110e43218807daa0208080f10e43218807daa0205080210e432aa0205081810e432aa0205081a10e432aa0205081c10e432aa0205082010e432aa0205082210e432aa0205082110e432aa0205081710904eaa0205082310e432aa0205082b10b06daa0205084a10b06daa0205083110e432aa0205083910e432aa0205083d10e432aa0205084110e432aa0205084910d836aa0205084d10e432aa0205081b10e432aa0205083410e432aa0205082810904eaa0205082910e432aa0205085910e432c2022712031a01001a0f0848120b0104050607f1a802f4a8021a0508501201631a060851120265662200ea0204100118018a030208019203009803d38ffdc10ba2030b77776164616d68616a6a69e203034f5219ea0300f203008004649004029a040a08e4a3becc0620014001a00465aa040408011001aa040408011003aa0407080f1d0000803fba0400ca0400da040608{id}f0040afa04050803108703fa04050804108103fa0405080510c001fa0405081d10cc01fa040408161073fa0405080e10af01fa0402081580050b9005e9073a0101400150016801721e313737313031363637363837343838333631325f7a6b6f6d64736b753264880180a0f79289a7c4881ca20100b001c902ea010449444331f2012e08{id}10d0b8d0a5301a0e5a49587e424f542d56392de280a228daa3becc06302b380b4204100118014801fa011e313737313031363637363837343838363232325f663539756b6978696a318a021e313737313031363637363837343838383430325f75737a6474316c79666b"
         if self.s5:
             self.s5.send(bytes.fromhex(ep))
+
+    def ghostx(self, id):
+        ent_packet = f"05000002bf08{id}1005203f2ab20508{id}12024d451801200332ec0308{id}120f5b3030464646465d424f542041504b1a024d4520e4a3becc0628023087cbd1303832421880c3856680a89763c09ae061c0b5ce648096a361c091e660480150ad0258e80792010202009801ad02c00101e80101880208920200aa0208080110e43218807daa0208080f10e43218807daa0205080210e432aa0205081810e432aa0205081a10e432aa0205081c10e432aa0205082010e432aa0205082210e432aa0205082110e432aa0205081710904eaa0205082310e432aa0205082b10b06daa0205084a10b06daa0205083110e432aa0205083910e432aa0205083d10e432aa0205084110e432aa0205084910d836aa0205084d10e432aa0205081b10e432aa0205083410e432aa0205082810904eaa0205082910e432aa0205085910e432c2021d12021a001a060848120202001a0508501201631a060851120265662200ea0204100118018a030208019203009803d38ffdc10ba2030b77776164616d68616a6a69e20300ea0300f203008004649004029a040a08e4a3becc0620014001a00465aa040408011001aa040408011003aa0404080f1a00ba0400ca0400da040608{id}f0040afa04050803108703fa04050804108103fa0405080510c001fa0405081d10cc01fa040408161073fa0405080e10af01fa0402081580050b9005e9073a00400150016801721e313737313031363637363837343838333631325f7a6b6f6d64736b753264880180a0f79289a7c4881ca20100b001c902ea010449444331f2012f08{id}10d0b8d0a5301a0f5b4646303030305d626f747e61706b28daa3becc06302b380b4204100118014801fa011e313737313031363637363837343838363232325f663539756b6978696a318a021e313737313031363637363837343838383430325f75737a6474316c79666b"
+        if self.s5:
+            self.s5.send(bytes.fromhex(ent_packet))
+        else: 
+            print("[!] s5 not assigned.")
    
     def send_lag_loop(self, packet, remote, user_id):
         start_time = time.time()
@@ -774,10 +781,7 @@ class Px:
                     id = dt.hex()[12:22]
                     c_m = "[C][B][FF0000]WelcomE To BoT\n To See Cmd /help"
                     threading.Thread(target=self.st, args=(id,)).start()         
-                    threading.Thread(target=self.d1).start()
-                    threading.Thread(target=self.d2).start()
-                    threading.Thread(target=self.d3).start()
-                    threading.Thread(target=self.gt, args=(id,)).start()
+
                     
                 if '1200' in dt.hex()[0:4] and b'/6s' in dt:
                     id = dt.hex()[12:22]
@@ -789,6 +793,19 @@ class Px:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.q5, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE ChangE sQ To 5\n\n اذهب افتح تجنيد"
+                    threading.Thread(target=self.sH, args=(id, c_m)).start()
+
+
+                if '1200' in dt.hex()[0:4] and b'/inv' in dt:
+                    id = dt.hex()[12:22]
+                    threading.Thread(target=self.q5, args=(id,)).start()
+                    c_m = "[C][B][00FF00]DonE inV"
+                    threading.Thread(target=self.sH, args=(id, c_m)).start()
+
+                if '1200' in dt.hex()[0:4] and b'/ghost' in dt:
+                    id = dt.hex()[12:22]
+                    threading.Thread(target=self.ghostx, args=(id,)).start()
+                    c_m = "[C][B][00FF00]DonE Ghost"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
                 if '1200' in dt.hex()[0:4] and b'/spyrom' in dt:
@@ -1033,109 +1050,109 @@ class Px:
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
 
-                if '1200' in dt.hex()[0:6] and b'/dens1' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance1' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens1, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens2' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance2' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens2, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens3' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance3' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens3, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens4' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance4' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens4, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens5' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance5' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens5, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens6' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance6' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens6, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens7' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance7' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens7, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens8' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance8' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens8, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:6] and b'/dens9' in dt:
+                if '1200' in dt.hex()[0:6] and b'/dance9' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens9, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens10' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance10' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens10, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens11' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance11' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens11, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens12' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance12' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens12, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens13' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance13' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens13, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens14' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance14' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens14, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens15' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance15' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens15, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens16' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance16' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens16, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens17' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance17' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens17, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
                     threading.Thread(target=self.sH, args=(id, c_m)).start()
                     
-                if '1200' in dt.hex()[0:7] and b'/dens18' in dt:
+                if '1200' in dt.hex()[0:7] and b'/dance18' in dt:
                     id = dt.hex()[12:22]
                     threading.Thread(target=self.zix_dens18, args=(id,)).start()
                     c_m = "[C][B][00FF00]DonE SenT dens"
@@ -1200,14 +1217,8 @@ class Px:
 [00FF6A][b][c] Squad 5 --->[b][681ed6]  /5s
 [00FF6A][b][c] Squad 6 --->[b][681ed6]  /6s
 
-[00FF6A][b][c] جلب علامة PC في حسابك 
-[FF3C3C][b][c]/pc
-
 [FFFFFF][b][c] تهكير القولد و الجواهر
 [FF3C3C][b][c]/dm
-
-[FFFFFF][b][c] علامة يوتيوبرز في الفريق 
-[FF3C3C][b][c]/v 
 
 [FFFFFF][b][c] اختفاء داخل الفريق
 [FF3C3C][b][c]/spy
