@@ -1235,9 +1235,6 @@ class Px:
 [FFFFFF][b][c] جلب جميع اليتيوبرز اصدقاء
 [FF3C3C][b][c]/yt
 
-[FFFFFF][b][c]جلب شبح للفريق وهمي
-[FF3C3C][b][c]/ghost
-
 [FFFFFF][b][c] صديق وهمي
 [FF3C3C][b][c]/fr 123456xx
 
